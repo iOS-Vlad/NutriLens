@@ -1,0 +1,17 @@
+## String ##
+ strings:
+  inputs:
+     - NutriLens/Strings/en.lproj
+  outputs:
+     - templateName: structured-swift5
+       output: NutriLens/Generated/Strings+Generated.swift
+       params:
+         enumName: L10n
+
+## Fonts ##
+ fonts:
+  inputs:
+     - NutriLens/Resources/Fonts
+  outputs:
+     - templateName: swift5
+       output: NutriLens/Generated/Fonts+Generated.swift
