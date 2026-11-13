@@ -5,3 +5,8 @@
   Created by Vladislav Sachok on 13.11.2026.
   
 */
+
+// MARK: - Splash Screen -
+"splash.title" = "NutriLens";
+"splash.subtitle" = "Умный дневние питания";
+"splash.loading.checkingSession" = "Проверяем сессию...";
