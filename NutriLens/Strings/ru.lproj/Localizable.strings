@@ -8,5 +8,5 @@
 
 // MARK: - Splash Screen -
 "splash.title" = "NutriLens";
-"splash.subtitle" = "Умный дневние питания";
+"splash.subtitle" = "Умный дневник питания";
 "splash.loading.checkingSession" = "Проверяем сессию...";

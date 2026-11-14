@@ -10,6 +10,19 @@ import Foundation
 // swiftlint:disable explicit_type_interface function_parameter_count identifier_name line_length
 // swiftlint:disable nesting type_body_length type_name vertical_whitespace_opening_braces
 internal enum L10n {
+  internal enum Splash {
+    /// Smart nutrition diary
+    internal static let subtitle = L10n.tr("Localizable", "splash.subtitle", fallback: "Smart nutrition diary")
+    /// Localizable.strings
+    ///   NutriLens
+    /// 
+    ///   Created by Vladislav Sachok on 13.11.2026.
+    internal static let title = L10n.tr("Localizable", "splash.title", fallback: "NutriLens")
+    internal enum Loading {
+      /// Checking session...
+      internal static let checkingSession = L10n.tr("Localizable", "splash.loading.checkingSession", fallback: "Checking session...")
+    }
+  }
 }
 // swiftlint:enable explicit_type_interface function_parameter_count identifier_name line_length
 // swiftlint:enable nesting type_body_length type_name vertical_whitespace_opening_braces
