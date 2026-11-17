@@ -10,3 +10,50 @@
 "splash.title" = "NutriLens";
 "splash.subtitle" = "Умный дневник питания";
 "splash.loading.checkingSession" = "Проверяем сессию...";
+
+// MARK: - Onborading Screen -
+"onboarding.title1" = "Сканируй штрихкод";
+"onboarding.title2" = "Фотографируй блюдо";
+"onboarding.title3" = "Следи за прогрессом";
+"onboarding.description1" = "Наведи камеру на упаковку - калории, БЖУ, Nutri-Score и аллергены появятся за секунду.";
+"onboarding.description2" = "Нейросеть прямо на телефоне узнает еду по фото. Без интернета и бесплатно.";
+"onboarding.description3" = "Личная норма калорий, графики веса, серия дней и рецепты под остаток нормы.";
+"onboarding.button.next" = "Далее";
+"onboarding.button.start" = "Начать";
+"onboarding.button.skip" = "Пропустить";
+
+// MARK: - Authorization Screen -
+"authorization.title.login" = "С возвращением";
+"authorization.title.registration" = "Создать аккаунт";
+"authorization.title.reset" = "Сброс пароля";
+"authorization.subtitle" = "Войдите, чтобы дневник синхронизировался";
+"authorization.subtitle.registration" = "Займет меньше минуты";
+"authorization.subtitle.reset" = "Введите email - мы отправим ссылку для создания нового пароля.";
+"authorization.email.textfield" = "Email";
+"authorization.password.textfield" = "Пароль";
+"authorization.name.textfield" = "Имя";
+"authorization.password.login.textfield" = "Забыли пароль?";
+"authorization.registration.password.check.textfield1" = "от 8 символов";
+"authorization.registration.password.check.textfield2" = "есть цифры";
+"authorization.registration.password.repeat" = "Повторите пароль";
+"authorization.password.warning" = "Пароли не совпадают";
+"authorization.button.title" = "Войти";
+"authorization.reset.button.title" = "Отправить ссылку";
+"authorization.registration.button.title" = "Зарегистрироваться";
+"authorization.login.method" = "Или";
+"authorization.login.method.google" = "Продолжить с Google";
+"authorization.login.method.github" = "Продолжить с GitHub";
+"authorization.login.method.guest" = "Продолжить как гость";
+"authorization.account.registration" = "Нет аккаунта?";
+"authorization.onboarding.disclaimer" = "Нажимая кнопку, вы принимаете [политику конфиденциальности](app://privacy). Приложение не заменяет консультацию врача.";
+
+
+
+
+
+
+
+
+
+
+

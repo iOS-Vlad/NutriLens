@@ -9,30 +9,24 @@ import SwiftUI
 import Combine
 
 enum OnboardingCondition: String {
-    case onboarding
-    case tabbar
+    case onboardingView
+    case autorizationView
+    case tabbarView
 }
 
-@MainActor
 final class SplashViewModel: ObservableObject {
+    @AppStorage("onboardingCondition") var onboardingCondition: OnboardingCondition?
+    
     @Published var spin: Double = 0
-    @Published var route: OnboardingCondition?
-
-    private var didStart = false
+    @Published var isPresented = false
 
     func start() {
-        guard !didStart else { return }
-        didStart = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            self.isPresented = true
+        }
 
         withAnimation(.linear(duration: 0.8).repeatForever(autoreverses: false)) {
             spin = 360
-        }
-
-        Task {
-            try? await Task.sleep(for: .seconds(3))
-            let raw = UserDefaults.standard.string(forKey: "onboardingCondition") ?? ""
-            route = OnboardingCondition(rawValue: raw) ?? .onboarding
-            UserDefaults.standard.set("tabbar", forKey: "onboardingCondition")
         }
     }
 }

@@ -1,0 +1,33 @@
+//
+//  CustomSectionTextField.swift
+//  NutriLens
+//
+//  Created by Vladislav Sachok on 17.11.2026.
+//
+
+//import SwiftUI
+//
+//struct CustomSectionTextField: View {
+//    
+//    @Binding var bindingValue: String
+//    var textSection: String
+//    var textFieldValue: String
+//    
+//    var body: some View {
+//        VStack(alignment: .leading) {
+//            Text(textSection)
+//                .foregroundStyle(.textSecondary)
+//                .font(.appSemiBold(of: 13))
+//            
+//            TextField(textFieldValue, text: $bindingValue)
+//                .font(.appMedium(of: 16))
+//                .foregroundStyle(Color(.textPrimary))
+//                .background(Color(.bgSurface), in:
+//                    RoundedRectangle(cornerRadius: 14))
+//                .overlay {
+//                    RoundedRectangle(cornerRadius: 14)
+//                        .stroke(Color(.brandPrimary), lineWidth: 1.5)
+//                }
+//        }
+//    }
+//}

@@ -11,23 +11,8 @@ struct SplashView: View {
     @StateObject private var viewModel = SplashViewModel()
 
     var body: some View {
-        Group {
-            if let route = viewModel.route {
-                switch route {
-                case .onboarding:
-                    OnboardingView()
-                case .tabbar:
-                    TabBarView()
-                }
-            } else {
-                splashContent
-            }
-        }
-    }
-
-    private var splashContent: some View {
         ZStack {
-            backgroundView
+            BackgroundView(image: .bgSplash)
 
             VStack {
                 Spacer()
@@ -36,17 +21,23 @@ struct SplashView: View {
                 loadingView
             }
         }
-        .onAppear {
+        .fullScreenCover(isPresented: $viewModel.isPresented) {
+            switch viewModel.onboardingCondition {
+            case .onboardingView:
+                OnboardingView()
+            case .autorizationView:
+                AuthorizationView()
+            case .tabbarView:
+                TabBarView()
+            case .none:
+                OnboardingView()
+            }
+        }
+        .task {
             viewModel.start()
         }
     }
-
-    private var backgroundView: some View {
-        Image(.bgSplash)
-            .resizable()
-            .ignoresSafeArea()
-    }
-
+    
     private var logoView: some View {
         VStack(alignment: .center) {
             Image(.logoMarkWhite)
@@ -61,7 +52,7 @@ struct SplashView: View {
 
                 Text(L10n.Splash.subtitle)
                     .font(.appSemiBold(of: 16))
-                    .foregroundColor(.white)
+                    .foregroundStyle(Color.white.opacity(0.85))
             }
             .padding(.top, 10)
         }
@@ -77,7 +68,7 @@ struct SplashView: View {
 
             Text(L10n.Splash.Loading.checkingSession)
                 .font(.appSemiBold(of: 13))
-                .foregroundColor(.white)
+                .foregroundColor(Color.white.opacity(0.8))
         }
         .padding(.bottom, 32)
     }
