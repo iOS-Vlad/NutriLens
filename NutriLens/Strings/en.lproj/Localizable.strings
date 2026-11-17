@@ -5,3 +5,54 @@
   Created by Vladislav Sachok on 13.11.2026.
   
 */
+
+// MARK: - Splash Screen -
+"splash.title" = "NutriLens";
+"splash.subtitle" = "Smart nutrition diary";
+"splash.loading.checkingSession" = "Checking session...";
+
+// MARK: - Onborading Screen -
+"onboarding.title1" = "Scan the barcode";
+"onboarding.title2" = "Take a photo of the dish";
+"onboarding.title3" = "Track your progress";
+"onboarding.description1" = "Point your camera at the packaging – calories, macros (protein, fat, carbs), Nutri-Score, and allergens will appear in a second.";
+"onboarding.description2" = "A neural network on your phone identifies food from a photo—completely free and without needing an internet connection.";
+"onboarding.description3" = "Personal calorie target, weight charts, streak tracking, and recipes based on your remaining calorie allowance.";
+"onboarding.button.next" = "Next";
+"onboarding.button.start" = "Start";
+"onboarding.button.skip" = "Skip";
+
+// MARK: - Authorization Screen -
+"authorization.title.login" = "Welcome back";
+"authorization.title.registration" = "Create an account";
+"authorization.title.reset" = "Password reset";
+"authorization.subtitle" = "Log in to sync your diary";
+"authorization.subtitle.registration" = "It will take less than a minute";
+"authorization.subtitle.reset" = "Enter your email — we will send a link to create a new password.";
+"authorization.email.textfield" = "Email";
+"authorization.password.textfield" = "Password";
+"authorization.name.textfield" = "Name";
+"authorization.password.login.textfield" = "Forgot your password?";
+"authorization.registration.password.check.textfield1" = "at least 8 characters";
+"authorization.registration.password.check.textfield2" = "there are figures";
+"authorization.registration.password.repeat" = "Repeat password";
+"authorization.password.warning" = "Passwords do not match";
+"authorization.button.title" = "Log in";
+"authorization.reset.button.title" = "Send link";
+"authorization.registration.button.title" = "Register";
+"authorization.login.method" = "Or";
+"authorization.login.method.google" = "Continue with Google";
+"authorization.login.method.github" = "Continue with GitHub";
+"authorization.login.method.guest" = "Continue as a guest";
+"authorization.account.registration" = "Don't have an account?";
+"authorization.onboarding.disclaimer" = "By tapping the button, you accept the [privacy policy](app://privacy). The app does not replace a doctor's consultation.";
+
+
+
+
+
+
+
+
+
+
