@@ -57,6 +57,7 @@ struct OnboardingView: View {
                     VStack {
                         Image(item.image)
                                 .resizable()
+                                .scaledToFit()
                                 .frame(maxWidth: 300, maxHeight: 300)
                         
                         VStack(alignment: .leading, spacing: 16) {

@@ -32,6 +32,8 @@
 "authorization.email.textfield" = "Email";
 "authorization.password.textfield" = "Пароль";
 "authorization.name.textfield" = "Имя";
+"authorization.placeholder.textfield.email" = "Введите свой адрес электронной почты";
+"authorization.placeholder.textfield.password" = "Введите пароль";
 "authorization.password.login.textfield" = "Забыли пароль?";
 "authorization.registration.password.check.textfield1" = "от 8 символов";
 "authorization.registration.password.check.textfield2" = "есть цифры";
@@ -40,7 +42,7 @@
 "authorization.button.title" = "Войти";
 "authorization.reset.button.title" = "Отправить ссылку";
 "authorization.registration.button.title" = "Зарегистрироваться";
-"authorization.login.method" = "Или";
+"authorization.login.method" = "ИЛИ";
 "authorization.login.method.google" = "Продолжить с Google";
 "authorization.login.method.github" = "Продолжить с GitHub";
 "authorization.login.method.guest" = "Продолжить как гость";
