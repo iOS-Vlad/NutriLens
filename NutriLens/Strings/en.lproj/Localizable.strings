@@ -32,6 +32,8 @@
 "authorization.email.textfield" = "Email";
 "authorization.password.textfield" = "Password";
 "authorization.name.textfield" = "Name";
+"authorization.placeholder.textfield.email" = "Enter your email";
+"authorization.placeholder.textfield.password" = "Enter your password";
 "authorization.password.login.textfield" = "Forgot your password?";
 "authorization.registration.password.check.textfield1" = "at least 8 characters";
 "authorization.registration.password.check.textfield2" = "there are figures";
@@ -40,7 +42,7 @@
 "authorization.button.title" = "Log in";
 "authorization.reset.button.title" = "Send link";
 "authorization.registration.button.title" = "Register";
-"authorization.login.method" = "Or";
+"authorization.login.method" = "OR";
 "authorization.login.method.google" = "Continue with Google";
 "authorization.login.method.github" = "Continue with GitHub";
 "authorization.login.method.guest" = "Continue as a guest";

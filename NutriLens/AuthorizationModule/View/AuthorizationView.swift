@@ -10,25 +10,34 @@ import SwiftUI
 struct AuthorizationView: View {
     
     @StateObject var viewModel = AuthorizationViewModel()
+    @State private var showForgotPassword = false
     
     var body: some View {
         ZStack {
             Color.bgPrimary.ignoresSafeArea()
             
-            VStack {
+            VStack(alignment: .leading, spacing: 20) {
                 header
+                    .padding(.top, 24)
+                    .padding(.bottom, 12)
+                formSection
+                actionsSection
                 Spacer()
-                formRegistration
+                footerSection
             }
+            .padding(.horizontal, 16)
+        }
+        .sheet(isPresented: $showForgotPassword) {
+            PasswordResetView()
         }
     }
     
-    var header: some View {
+    private var header: some View {
         VStack(alignment: .leading) {
             Image(.logoMark)
                 .resizable()
-                .scaledToFill()
-                .frame(maxWidth: 70, maxHeight: 70)
+                .scaledToFit()
+                .frame(width: 70, height: 70, alignment: .leading)
             Text(L10n.Authorization.Title.login)
                 .font(.displayBold(of: 30))
                 .foregroundStyle(.textPrimary)
@@ -38,23 +47,102 @@ struct AuthorizationView: View {
         }
     }
     
-    var formRegistration: some View {
-        VStack(alignment: .leading) {
-            Text(L10n.Authorization.Email.textfield)
-                .foregroundStyle(.textSecondary)
-                .font(.appSemiBold(of: 13))
-            TextField(L10n.Authorization.Email.textfield, text: $name)
-                .font(.appMedium(of: 16))
-                .foregroundStyle(Color(.textPrimary))
-                .background(Color(.bgSurface), in:
-                    RoundedRectangle(cornerRadius: 14))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 14)
-                        .stroke(Color(.brandPrimary), lineWidth: 1.5)
+    private var formSection: some View {
+        VStack(spacing: 20) {
+            CustomSectionTextField(bindingValue: $viewModel.emailText, textSection: L10n.Authorization.Email.textfield, textFieldValue: L10n.Authorization.Placeholder.Textfield.email)
+            
+            VStack(alignment: .trailing, spacing: 8) {
+                CustomSectionTextFieldPassword(bindingValue: $viewModel.passwordText, secureValue: $viewModel.isSecurePassword, textSection: L10n.Authorization.Password.textfield, textFieldValue: L10n.Authorization.Placeholder.Textfield.password)
+                
+                Button {
+                    showForgotPassword = true
+                } label: {
+                    Text(L10n.Authorization.Password.Login.textfield)
+                        .font(.appBold(of: 14))
+                        .foregroundStyle(Color(.brandPrimary))
                 }
+            }
+        }
+    }
+    
+    private var actionsSection: some View {
+        VStack(spacing: 16) {
+            ButtonView(
+                title: L10n.Authorization.Button.title,
+                colorButton: .brandPrimary,
+                colorTitle: .white,
+                fontStyle: .appBold(of: 16),
+                action: { }
+            )
+            dividerView
+            
+            VStack(spacing: 12) {
+                ButtonView(
+                    title: L10n.Authorization.Login.Method.google,
+                    colorButton: .bgSurface,
+                    colorTitle: .textPrimary,
+                    fontStyle: .appBold(of: 16),
+                    action: { },
+                    iconButton: .iconGoogle,
+                    borderColor: .gray.opacity(0.3)
+                )
+                ButtonView(
+                    title: L10n.Authorization.Login.Method.github,
+                    colorButton: .textPrimary,
+                    colorTitle: .white,
+                    fontStyle: .appBold(of: 16),
+                    action: { },
+                    iconButton: .iconGithub,
+                    colorButtonIcon: .white
+                )
+                Button {
+                    // viewModel.continueAsGuest()
+                } label: {
+                    Text(L10n.Authorization.Login.Method.guest)
+                        .font(.appBold(of: 16))
+                        .foregroundStyle(.brandPrimary)
+                }
+                .padding(.top, 4)
+                
+            }
+        }
+    }
+    
+    private var footerSection: some View {
+        HStack(spacing: 4) {
+            Text(L10n.Authorization.Account.registration)
+                .font(.appMedium(of: 14))
+                .foregroundStyle(.textSecondary)
+            
+            Button {
+                // viewModel: registrationView()
+            } label: {
+                Text(L10n.Authorization.Registration.Button.title)
+                    .font(.appBold(of: 14))
+                    .foregroundStyle(.brandPrimary)
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+    
+    private var dividerView: some View {
+        HStack(spacing: 12) {
+            Rectangle()
+                .fill(Color.gray.opacity(0.25))
+                .frame(height: 1)
+            
+            Text(L10n.Authorization.Login.method)
+                .font(.appSemiBold(of: 12))
+                .foregroundStyle(.textTertiary)
+                .tracking(0.2)
+            
+            Rectangle()
+                .fill(Color.gray.opacity(0.25))
+                .frame(height: 1)
         }
     }
 }
+
 
 #Preview {
     AuthorizationView()
