@@ -26,8 +26,8 @@ internal enum L10n {
       internal static let textfield = L10n.tr("Localizable", "authorization.email.textfield", fallback: "Email")
     }
     internal enum Login {
-      /// Or
-      internal static let method = L10n.tr("Localizable", "authorization.login.method", fallback: "Or")
+      /// OR
+      internal static let method = L10n.tr("Localizable", "authorization.login.method", fallback: "OR")
       internal enum Method {
         /// Continue with GitHub
         internal static let github = L10n.tr("Localizable", "authorization.login.method.github", fallback: "Continue with GitHub")
@@ -53,6 +53,14 @@ internal enum L10n {
       internal enum Login {
         /// Forgot your password?
         internal static let textfield = L10n.tr("Localizable", "authorization.password.login.textfield", fallback: "Forgot your password?")
+      }
+    }
+    internal enum Placeholder {
+      internal enum Textfield {
+        /// Enter your email
+        internal static let email = L10n.tr("Localizable", "authorization.placeholder.textfield.email", fallback: "Enter your email")
+        /// Enter your password
+        internal static let password = L10n.tr("Localizable", "authorization.placeholder.textfield.password", fallback: "Enter your password")
       }
     }
     internal enum Registration {

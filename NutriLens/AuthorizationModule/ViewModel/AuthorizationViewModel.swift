@@ -10,5 +10,9 @@ import Combine
 
 final class AuthorizationViewModel: ObservableObject {
     
-    
+    @Published var isSecurePassword = false
+    @Published var emailText: String = ""
+    @Published var passwordText: String = ""
+
+
 }

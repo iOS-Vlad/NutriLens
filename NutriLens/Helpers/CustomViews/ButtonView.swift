@@ -16,38 +16,69 @@ struct ButtonView: View {
     let action: () -> Void
     var iconButton: ImageResource? = nil
     var colorButtonIcon: Color? = nil
+    var borderColor: Color? = nil
     
     var body: some View {
         Button {
             action()
         } label: {
-            HStack {
+            HStack(spacing: 10) {
                 if let iconButton {
                     Image(iconButton)
                         .resizable()
-                        .frame(width: 25, height: 25)
-                        .foregroundColor(colorButtonIcon)
+                        .renderingMode(colorButtonIcon != nil ? .template : .original)
+                        .scaledToFit()
+                        .frame(width: 22, height: 22)
+                        .foregroundStyle(colorButtonIcon ?? .primary)
                 }
                 
                 Text(title)
-                    .foregroundColor(colorTitle)
-                    .padding(.vertical, 16)
+                    .font(fontStyle)
+                    .foregroundStyle(colorTitle)
             }
             .frame(maxWidth: .infinity)
-            .background(colorButton)
-            .cornerRadius(16)
+            .frame(height: 52)
+            .background(colorButton, in: RoundedRectangle(cornerRadius: 16))
+            .overlay {
+                if let borderColor {
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(borderColor, lineWidth: 1)
+                }
+            }
         }
     }
 }
 
 #Preview {
-    ButtonView(
-        title: "Next",
-        colorButton: .brandPrimary,
-        colorTitle: .white,
-        fontStyle: .appBold(of: 16),
-        action: { print("Next") },
-        iconButton: .iconGithub,
-        colorButtonIcon: .black
-    )
+    VStack(spacing: 16) {
+        ButtonView(
+            title: "Войти",
+            colorButton: .brandPrimary,
+            colorTitle: .white,
+            fontStyle: .appBold(of: 16),
+            action: { print("Login") }
+        )
+        
+        ButtonView(
+            title: "Продолжить с Google",
+            colorButton: .white,
+            colorTitle: .textPrimary,
+            fontStyle: .appSemiBold(of: 16),
+            action: { print("Google") },
+            iconButton: .iconGoogle,
+            borderColor: .gray.opacity(0.3)
+        )
+
+        ButtonView(
+            title: "Продолжить с GitHub",
+            colorButton: Color(red: 0.08, green: 0.11, blue: 0.10),
+            colorTitle: .white,
+            fontStyle: .appSemiBold(of: 16),
+            action: { print("GitHub") },
+            iconButton: .iconGithub,
+            colorButtonIcon: .white
+        )
+    }
+    .padding()
 }
+
