@@ -25,6 +25,10 @@ internal enum L10n {
       /// Email
       internal static let textfield = L10n.tr("Localizable", "authorization.email.textfield", fallback: "Email")
     }
+    internal enum Error {
+      /// Please enter a valid email and password (at least 8 characters)
+      internal static let invalidform = L10n.tr("Localizable", "authorization.error.invalidform", fallback: "Please enter a valid email and password (at least 8 characters)")
+    }
     internal enum Login {
       /// OR
       internal static let method = L10n.tr("Localizable", "authorization.login.method", fallback: "OR")
@@ -38,8 +42,18 @@ internal enum L10n {
       }
     }
     internal enum Name {
+      /// Login error
+      internal static let alert = L10n.tr("Localizable", "authorization.name.alert", fallback: "Login error")
       /// Name
       internal static let textfield = L10n.tr("Localizable", "authorization.name.textfield", fallback: "Name")
+      internal enum Button {
+        /// OK
+        internal static let alert = L10n.tr("Localizable", "authorization.name.button.alert", fallback: "OK")
+      }
+      internal enum Textfield {
+        /// Enter your name
+        internal static let placeholder = L10n.tr("Localizable", "authorization.name.textfield.placeholder", fallback: "Enter your name")
+      }
     }
     internal enum Onboarding {
       /// By tapping the button, you accept the [privacy policy](app://privacy). The app does not replace a doctor's consultation.
@@ -74,8 +88,14 @@ internal enum L10n {
         internal enum Check {
           /// at least 8 characters
           internal static let textfield1 = L10n.tr("Localizable", "authorization.registration.password.check.textfield1", fallback: "at least 8 characters")
-          /// there are figures
-          internal static let textfield2 = L10n.tr("Localizable", "authorization.registration.password.check.textfield2", fallback: "there are figures")
+          /// there is a figure
+          internal static let textfield2 = L10n.tr("Localizable", "authorization.registration.password.check.textfield2", fallback: "there is a figure")
+        }
+      }
+      internal enum Placeholder {
+        internal enum Textfield {
+          /// Create a password
+          internal static let password = L10n.tr("Localizable", "authorization.registration.placeholder.textfield.password", fallback: "Create a password")
         }
       }
     }
@@ -98,6 +118,14 @@ internal enum L10n {
       internal static let registration = L10n.tr("Localizable", "authorization.title.registration", fallback: "Create an account")
       /// Password reset
       internal static let reset = L10n.tr("Localizable", "authorization.title.reset", fallback: "Password reset")
+    }
+    internal enum Warning {
+      /// Please fill in all fields correctly
+      internal static let textfield = L10n.tr("Localizable", "authorization.warning.textfield", fallback: "Please fill in all fields correctly")
+      internal enum Registration {
+        /// Registration error
+        internal static let alert = L10n.tr("Localizable", "authorization.warning.registration.alert", fallback: "Registration error")
+      }
     }
   }
   internal enum Onboarding {
