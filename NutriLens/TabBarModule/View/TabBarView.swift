@@ -34,7 +34,6 @@ struct TabBarView: View {
     @State private var selectedTab: AppTab = .today
     @State private var showAddMealSheet: Bool = false
     @State private var todayRefreshTrigger = UUID()
-    @AppStorage("onboardingCondition") private var onboardingCondition: OnboardingCondition = .tabbarView
     
     var body: some View {
         ZStack {
@@ -54,7 +53,7 @@ struct TabBarView: View {
             .allowsHitTesting(selectedTab == .progress)
             
             NavigationStack {
-                profilePlaceholderView
+                ProfileView(refreshTrigger: todayRefreshTrigger)
             }
             .opacity(selectedTab == .profile ? 1 : 0)
             .allowsHitTesting(selectedTab == .profile)
@@ -71,36 +70,11 @@ struct TabBarView: View {
             })
         }
     }
-    
-    private var progressPlaceholderView: some View {
-        ZStack {
-            Color.bgPrimary.ignoresSafeArea()
-            Text("Экран «Прогресс»")
-                .font(.displayBold(of: 24))
-                .foregroundStyle(.textPrimary)
-        }
-    }
-    
-    private var profilePlaceholderView: some View {
-        ZStack {
-            Color.bgPrimary.ignoresSafeArea()
-            VStack(spacing: 20) {
-                Text("Экран «Профиль»")
-                    .font(.displayBold(of: 24))
-                    .foregroundStyle(.textPrimary)
-                Button("Выйти из аккаунта") {
-                    try? FirebaseManager.shared.signOut()
-                    onboardingCondition = .autorizationView
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(.red)
-            }
-        }
-    }
 }
 
 #Preview {
     TabBarView()
 }
+
 
 

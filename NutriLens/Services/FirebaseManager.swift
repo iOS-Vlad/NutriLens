@@ -36,6 +36,16 @@ protocol FirebaseManagerProtocol {
     func fetchDiaryDays(from startDateKey: String) async throws -> [DiaryDay]
     func fetchWeightLogs(limit: Int) async throws -> [WeightLogEntry]
     func saveWeightLog(dateKey: String, weightKg: Double) async throws
+    var isAnonymousUser: Bool { get }
+    var currentUserEmail: String? { get }
+    var currentUserDisplayName: String? { get }
+    func fetchFavoritesCount() async throws -> Int
+    func fetchCustomProductsCount() async throws -> Int
+    func fetchDiaryDaysCount() async throws -> Int
+    func linkAnonymousWithEmail(name: String, email: String, password: String) async throws
+    func linkAnonymousWithGoogle() async throws
+    func linkAnonymousWithGitHub() async throws
+    var linkedProviderIDs: [String] { get }
     // Временный
     func signOut() throws
 }
@@ -45,6 +55,10 @@ final class FirebaseManager: FirebaseManagerProtocol {
     
     static let shared = FirebaseManager()
     private init() {}
+    
+    var linkedProviderIDs: [String] {
+        Auth.auth().currentUser?.providerData.map { $0.providerID } ?? []
+    }
     
     //MARK: - Authentication -
     func signInAnonymously() async throws {
@@ -423,8 +437,127 @@ final class FirebaseManager: FirebaseManagerProtocol {
             "currentWeightKg": roundedWeight
         ], merge: true)
     }
-
     
+    var isAnonymousUser: Bool {
+        Auth.auth().currentUser?.isAnonymous ?? true
+    }
+    
+    var currentUserEmail: String? {
+        Auth.auth().currentUser?.email
+    }
+    
+    var currentUserDisplayName: String? {
+        Auth.auth().currentUser?.displayName
+    }
+    
+    func fetchFavoritesCount() async throws -> Int {
+        guard let uid = Auth.auth().currentUser?.uid else { return 0 }
+        let snapshot = try await Firestore.firestore()
+            .collection("users")
+            .document(uid)
+            .collection("favorites")
+            .getDocuments()
+        return snapshot.documents.count
+    }
+    
+    func fetchCustomProductsCount() async throws -> Int {
+        guard let uid = Auth.auth().currentUser?.uid else { return 0 }
+        let snapshot = try await Firestore.firestore()
+            .collection("customProducts")
+            .whereField("createdBy", isEqualTo: uid)
+            .getDocuments()
+        return snapshot.documents.count
+    }
+    
+    func fetchDiaryDaysCount() async throws -> Int {
+        guard let uid = Auth.auth().currentUser?.uid else { return 0 }
+        let snapshot = try await Firestore.firestore()
+            .collection("users")
+            .document(uid)
+            .collection("diary")
+            .getDocuments()
+        return snapshot.documents.count
+    }
+    
+    func linkAnonymousWithEmail(name: String, email: String, password: String) async throws {
+        guard let currentUser = Auth.auth().currentUser else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        
+        let credential = EmailAuthProvider.credential(withEmail: email, password: password)
+        let authResult = try await currentUser.link(with: credential)
+        
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmedName.isEmpty {
+            let changeRequest = authResult.user.createProfileChangeRequest()
+            changeRequest.displayName = trimmedName
+            try await changeRequest.commitChanges()
+        }
+        
+        try await Firestore.firestore()
+            .collection("users")
+            .document(authResult.user.uid)
+            .setData([
+                "name": trimmedName,
+                "email": email
+            ], merge: true)
+    }
+    
+    func linkAnonymousWithGoogle() async throws {
+        guard let currentUser = Auth.auth().currentUser,
+              let clientID = FirebaseApp.app()?.options.clientID else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        
+        guard let windowScene = await UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let rootVC = await windowScene.windows.first?.rootViewController else {
+            throw URLError(.cannotFindHost)
+        }
+        
+        let config = GIDConfiguration(clientID: clientID)
+        GIDSignIn.sharedInstance.configuration = config
+        
+        let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: rootVC)
+        guard let idToken = result.user.idToken?.tokenString else {
+            throw URLError(.badServerResponse)
+        }
+        
+        let credential = GoogleAuthProvider.credential(
+            withIDToken: idToken,
+            accessToken: result.user.accessToken.tokenString
+        )
+        
+        let authResult = try await currentUser.link(with: credential)
+        
+        try await Firestore.firestore()
+            .collection("users")
+            .document(authResult.user.uid)
+            .setData([
+                "name": authResult.user.displayName ?? "",
+                "email": authResult.user.email ?? ""
+            ], merge: true)
+    }
+    
+    func linkAnonymousWithGitHub() async throws {
+        guard let currentUser = Auth.auth().currentUser else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        
+        let provider = OAuthProvider(providerID: "github.com")
+        provider.scopes = ["user:email"]
+        
+        let credential = try await provider.credential(with: nil)
+        let authResult = try await currentUser.link(with: credential)
+        
+        try await Firestore.firestore()
+            .collection("users")
+            .document(authResult.user.uid)
+            .setData([
+                "name": authResult.user.displayName ?? "GitHub User",
+                "email": authResult.user.email ?? ""
+            ], merge: true)
+    }
+
     //MARK: - Private Helpers -
     private func getRootViewController() -> UIViewController? {
         guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
