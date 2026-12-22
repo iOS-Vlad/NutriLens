@@ -33,6 +33,9 @@ protocol FirebaseManagerProtocol {
     func saveCustomProduct(_ product: FoodProduct) async throws
     func deleteMealEntry(_ entry: MealEntry, dateKey: String) async throws
     func updateWaterIntake(waterMl: Int, dateKey: String) async throws
+    func fetchDiaryDays(from startDateKey: String) async throws -> [DiaryDay]
+    func fetchWeightLogs(limit: Int) async throws -> [WeightLogEntry]
+    func saveWeightLog(dateKey: String, weightKg: Double) async throws
     // Временный
     func signOut() throws
 }
@@ -367,6 +370,60 @@ final class FirebaseManager: FirebaseManagerProtocol {
         }
         try await docRef.setData(data)
     }
+    
+    func fetchDiaryDays(from startDateKey: String) async throws -> [DiaryDay] {
+        guard let uid = Auth.auth().currentUser?.uid else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        
+        let snapshot = try await Firestore.firestore()
+            .collection("users")
+            .document(uid)
+            .collection("diary")
+            .whereField("date", isGreaterThanOrEqualTo: startDateKey)
+            .order(by: "date", descending: false)
+            .getDocuments()
+        
+        return snapshot.documents.compactMap { try? $0.data(as: DiaryDay.self) }
+    }
+    
+    func fetchWeightLogs(limit: Int = 90) async throws -> [WeightLogEntry] {
+        guard let uid = Auth.auth().currentUser?.uid else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        
+        let snapshot = try await Firestore.firestore()
+            .collection("users")
+            .document(uid)
+            .collection("weightLogs")
+            .order(by: "date", descending: false)
+            .limit(toLast: limit)
+            .getDocuments()
+        
+        return snapshot.documents.compactMap { try? $0.data(as: WeightLogEntry.self) }
+    }
+    
+    func saveWeightLog(dateKey: String, weightKg: Double) async throws {
+        guard let uid = Auth.auth().currentUser?.uid else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        
+        let db = Firestore.firestore()
+        let userRef = db.collection("users").document(uid)
+        let logRef = userRef.collection("weightLogs").document(dateKey)
+        
+        let roundedWeight = (weightKg * 10).rounded() / 10.0
+        
+        try await logRef.setData([
+            "date": dateKey,
+            "weightKg": roundedWeight
+        ], merge: true)
+        
+        try await userRef.setData([
+            "currentWeightKg": roundedWeight
+        ], merge: true)
+    }
+
     
     //MARK: - Private Helpers -
     private func getRootViewController() -> UIViewController? {

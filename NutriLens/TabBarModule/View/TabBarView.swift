@@ -48,7 +48,7 @@ struct TabBarView: View {
             .allowsHitTesting(selectedTab == .today)
             
             NavigationStack {
-                progressPlaceholderView
+                ProgressStatsView(refreshTrigger: todayRefreshTrigger)
             }
             .opacity(selectedTab == .progress ? 1 : 0)
             .allowsHitTesting(selectedTab == .progress)
@@ -72,7 +72,6 @@ struct TabBarView: View {
         }
     }
     
-    // MARK: - Временные экраны вкладок
     private var progressPlaceholderView: some View {
         ZStack {
             Color.bgPrimary.ignoresSafeArea()
