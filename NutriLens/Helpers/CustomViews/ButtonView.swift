@@ -49,36 +49,3 @@ struct ButtonView: View {
     }
 }
 
-#Preview {
-    VStack(spacing: 16) {
-        ButtonView(
-            title: "Войти",
-            colorButton: .brandPrimary,
-            colorTitle: .white,
-            fontStyle: .appBold(of: 16),
-            action: { print("Login") }
-        )
-        
-        ButtonView(
-            title: "Продолжить с Google",
-            colorButton: .white,
-            colorTitle: .textPrimary,
-            fontStyle: .appSemiBold(of: 16),
-            action: { print("Google") },
-            iconButton: .iconGoogle,
-            borderColor: .gray.opacity(0.3)
-        )
-
-        ButtonView(
-            title: "Продолжить с GitHub",
-            colorButton: Color(red: 0.08, green: 0.11, blue: 0.10),
-            colorTitle: .white,
-            fontStyle: .appSemiBold(of: 16),
-            action: { print("GitHub") },
-            iconButton: .iconGithub,
-            colorButtonIcon: .white
-        )
-    }
-    .padding()
-}
-

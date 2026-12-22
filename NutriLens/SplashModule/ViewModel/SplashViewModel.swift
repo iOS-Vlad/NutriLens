@@ -11,6 +11,7 @@ import Combine
 enum OnboardingCondition: String {
     case onboardingView
     case autorizationView
+    case questionnaireView
     case tabbarView
 }
 

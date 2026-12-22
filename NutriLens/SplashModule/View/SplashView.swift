@@ -27,6 +27,8 @@ struct SplashView: View {
                 OnboardingView()
             case .autorizationView:
                 AuthorizationView()
+            case .questionnaireView:
+                QuestionnaireView()
             case .tabbarView:
                 TabBarView()
             case .none:

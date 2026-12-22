@@ -32,8 +32,16 @@
 "authorization.email.textfield" = "Email";
 "authorization.password.textfield" = "Пароль";
 "authorization.name.textfield" = "Имя";
+"authorization.title.sentcontent" = "Проверьте почту";
+"authorization.subtitle.sentcontent1" = "Мы отправили ссылку на ";
+"authorization.subtitle.sentcontent2" = "Если письма нет — проверьте «Спам».";
+"authorization.title.button.sentcontent" = "Вернуться ко входу";
+"authorization.title.button.sendagain.sentcontent" = "Отправить ещё раз";
+"authorization.title.button.timer.sentcontent" = "Отправить ещё раз через %@";
+"authorization.dot" = ".";
 "authorization.name.textfield.placeholder" = "Введите ваше имя";
 "authorization.name.alert" = "Ошибка входа";
+"authorization.reset.name.alert" = "Ошибка";
 "authorization.name.button.alert" = "ОК";
 "authorization.error.invalidform" = "Введите корректный email и пароль (минимум 8 символов)";
 "authorization.placeholder.textfield.email" = "Введите свой адрес электронной почты";
@@ -46,6 +54,7 @@
 "authorization.warning.registration.alert" = "Ошибка регистрации";
 "authorization.password.warning" = "Пароли не совпадают";
 "authorization.warning.textfield" = "Пожалуйста, заполните все поля корректно";
+"authorization.warning.textfield.email" = "Пожалуйста, введите корректный email";
 "authorization.button.title" = "Войти";
 "authorization.reset.button.title" = "Отправить ссылку";
 "authorization.registration.button.title" = "Зарегистрироваться";
@@ -54,8 +63,85 @@
 "authorization.login.method.github" = "Продолжить с GitHub";
 "authorization.login.method.guest" = "Продолжить как гость";
 "authorization.account.registration" = "Нет аккаунта?";
-"authorization.onboarding.disclaimer" = "Нажимая кнопку, вы принимаете [политику конфиденциальности](app://privacy). Приложение не заменяет консультацию врача.";
+"authorization.onboarding.disclaimer" = "Нажимая кнопку, вы принимаете **[Политику конфиденциальности](app://privacy)**.\nПриложение не заменяет консультацию врача.";
 
+// MARK: - Questionnaire Screen -
+"questionnaire.title.button" = "Рассчитать норму";
+"questionnaire.button.next" = "Далее";
+"questionnaire.years" = "лет";
+"questionnaire.year1" = "год";
+"questionnaire.year2" = "года";
+"questionnaire.height.unit" = "см";
+"questionnaire.weight.unit" = "кг";
+"questionnaire.alert" = "Ошибка сохранения";
+"questionnaire.title.your.gender" = "Ваш пол";
+"questionnaire.subtitle.calorie.norm" = "Нужен для формулы расчёта нормы калорий";
+"questionnaire.title.body" = "Параметры тела";
+"questionnaire.subtitle.body" = "Можно изменить позже в профиле";
+"questionnaire.age" = "Возраст";
+"questionnaire.height" = "Рост";
+"questionnaire.weight" = "Вес";
+"questionnaire.title.activity" = "Уровень активности";
+"questionnaire.subtitle.activity" = "Влияет на суточный расход энергии";
+"questionnaire.title.target" = "Ваша цель";
+"questionnaire.subtitle.target" = "Подберём дефицит или профицит калорий";
+"questionnaire.subtitle.weight" = "ЖЕЛАЕМЫЙ ВЕС";
+"questionnaire.goal.timelineBanner" = "В таком темпе цель - примерно через %@ (%@ кг в неделю)";
+"questionnaire.goal.week.one" = "неделю";
+"questionnaire.goal.week.few" = "недели";
+"questionnaire.goal.week.many" = "недель";
+
+// MARK: - NormResult Screen -
+"result.title" = "Ваша норма готова";
+"result.subtitle" = "Рассчитано по формуле Миффлина — Сан-Жеора";
+"result.subtitle.colorie" = "ККАЛ В ДЕНЬ";
+"result.proteins" = "Белки";
+"result.fats" = "Жиры";
+"result.carbohydrates" = "Углеводы";
+"result.water.daily" = "Вода — %@ л в день";
+"result.water.glasses" = "≈ %d %@ по 250 мл";
+"result.macros.grams" = "%d г";
+"result.water.glass.one" = "стакан";
+"result.water.glass.few" = "стакана";
+"result.water.glass.many" = "стаканов";
+"result.title.button" = "Начать дневник";
+"result.subtitle.button" = "Приложение не заменяет консультацию врача";
+
+// MARK: - UserProfile Screen -
+"userProfile.gender.male" = "Мужской";
+"userProfile.gender.female" = "Женский";
+"userProfile.sedentary" = "Сидячий";
+"userProfile.light" = "Лёгкая активность";
+"userProfile.moderate" = "Умеренная";
+"userProfile.high" = "Высокая";
+"userProfile.little.movement" = "Офис, мало движения";
+"userProfile.walking" = "Прогулки, 1–3 тренировки в неделю";
+"userProfile.workouts" = "3–5 тренировок в неделю";
+"userProfile.exercise" = "Спорт 6–7 дней в неделю";
+"userProfile.lose" = "Похудеть";
+"userProfile.maintain" = "Поддерживать";
+"userProfile.gain" = "Набрать";
+
+//MARK: - Today Screen -
+"today.alert.name" = "Ошибка загрузки";
+"today.calories.remaining" = "ОСТАЛОСЬ";
+"today.calories" = "ккал";
+"today.day.empty" = "День пока пустой";
+"today.subtitle.day.empty" = "Отсканируйте штрихкод, сфотографируйте блюдо или найдите продукт по названию";
+"today.add.product" = "Добавить продукт";
+"today.calories.outOf" = "из %@ ккал";
+"today.calories.norm" = "Норма: %@ ккал";
+"today.macros.progress" = "%d / %d г";
+"today.meal.calories" = "%d ккал";
+"today.title.today" = "Сегодня";
+"today.title.yesterday" = "Вчера";
+"today.title.tomorrow" = "Завтра";
+
+//MARK: - Diary -
+"diary.breakfast" = "Завтрак";
+"diary.lunch" = "Обед";
+"diary.dinner" = "Ужин";
+"diary.snack" = "Перекус";
 
 
 

@@ -11,9 +11,10 @@ struct RegistrationView: View {
     
     @StateObject private var viewModel = RegistrationViewModel()
     @Environment(\.dismiss) private var dismiss
+    @State private var showPrivacyPolicy = false
     
     var body: some View {
-        ZStack {
+        applyAlerts(to: ZStack {
             backgroundView
             
             ScrollView(showsIndicators: false) {
@@ -32,17 +33,27 @@ struct RegistrationView: View {
             if viewModel.isLoading {
                 loadingOverlay
             }
-        }
-        .alert(L10n.Authorization.Warning.Registration.alert, isPresented: $viewModel.errorMessage.isNotNil()) {
-            Button(L10n.Authorization.Name.Button.alert, role: .cancel) { }
-        } message: {
-            Text(viewModel.errorMessage ?? "")
-        }
-        .onChange(of: viewModel.isRegistrationSuccess) { isSuccess in
-            if isSuccess {
-                dismiss()
+        })
+    }
+    
+    @ViewBuilder
+    private func applyAlerts<Content: View>(to content: Content) -> some View {
+        content
+            .alert(L10n.Authorization.Warning.Registration.alert, isPresented: $viewModel.errorMessage.isNotNil()) {
+                Button(L10n.Authorization.Name.Button.alert, role: .cancel) { }
+            } message: {
+                Text(viewModel.errorMessage ?? "")
             }
-        }
+            .onChange(of: viewModel.isRegistrationSuccess) { isSuccess in
+                if isSuccess {
+                    dismiss()
+                }
+            }
+            .sheet(isPresented: $showPrivacyPolicy) {
+                // Временная заглушка до создания экрана политики
+                Text("Политика конфиденциальности")
+                    .font(.displayBold(of: 20))
+            }
     }
     
     private var backgroundView: some View {
@@ -67,7 +78,7 @@ struct RegistrationView: View {
         Button {
             dismiss()
         } label: {
-            Image(systemName: "chevron.left")
+            Image(symbol: .chevronLeft)
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(.textPrimary)
                 .frame(width: 40, height: 40)
@@ -98,72 +109,71 @@ struct RegistrationView: View {
                 bindingValue: $viewModel.nameText,
                 textSection: L10n.Authorization.Name.textfield,
                 textFieldValue: L10n.Authorization.Name.Textfield.placeholder,
-                leftIcon: "person",
-                borderColor: viewModel.nameText.isEmpty ? Color.gray.opacity(0.2) : Color(.brandPrimary)
+                leftIcon: .person,
+                borderColor: viewModel.nameBorderColor
             )
-            
             CustomSectionTextField(
                 bindingValue: $viewModel.emailText,
                 textSection: L10n.Authorization.Email.textfield,
                 textFieldValue: L10n.Authorization.Placeholder.Textfield.email,
-                leftIcon: "envelope",
-                borderColor: viewModel.emailText.isEmpty
-                ? Color.gray.opacity(0.2)
-                : (viewModel.isEmailValid ? Color(.brandPrimary) : .stateError)
+                leftIcon: .envelope,
+                borderColor: viewModel.emailBorderColor
             )
-            
-            VStack(alignment: .leading, spacing: 8) {
-                CustomSectionTextFieldPassword(
-                    bindingValue: $viewModel.passwordText,
-                    secureValue: $viewModel.isSecurePassword,
-                    textSection: L10n.Authorization.Password.textfield,
-                    textFieldValue: L10n.Authorization.Registration.Placeholder.Textfield.password,
-                    leftIcon: "lock",
-                    borderColor: viewModel.passwordText.isEmpty
-                    ? .clear
-                    : (viewModel.isPasswordValid ? Color(.brandPrimary) : .stateError)
-                )
-                
-                HStack(spacing: 16) {
-                    passwordRequirementBadge(
-                        text: L10n.Authorization.Registration.Password.Check.textfield1,
-                        isMet: viewModel.isPasswordLengthValid
-                    )
-                    passwordRequirementBadge(
-                        text: L10n.Authorization.Registration.Password.Check.textfield2,
-                        isMet: viewModel.hasPasswordDigit
-                    )
-                }
-                .padding(.leading, 4)
-            }
-            
-            VStack(alignment: .leading, spacing: 6) {
-                CustomSectionTextFieldPassword(
-                    bindingValue: $viewModel.confirmPasswordText,
-                    secureValue: $viewModel.isSecureConfirmPassword,
-                    textSection: L10n.Authorization.Registration.Password.repeat,
-                    textFieldValue: L10n.Authorization.Registration.Password.repeat,
-                    leftIcon: "lock",
-                    borderColor: viewModel.showPasswordMismatchError
-                    ? .stateError
-                    : (viewModel.doPasswordsMatch ? Color(.brandPrimary) : .clear)
-                )
-                
-                if viewModel.showPasswordMismatchError {
-                    Text(L10n.Authorization.Password.warning)
-                        .font(.appSemiBold(of: 12))
-                        .foregroundStyle(.stateError)
-                        .padding(.leading, 4)
-                }
-            }
+            passwordFieldSection
+            confirmPasswordFieldSection
         }
         .animation(.easeInOut(duration: 0.2), value: viewModel.passwordText)
         .animation(.easeInOut(duration: 0.2), value: viewModel.confirmPasswordText)
     }
     
+    private var passwordFieldSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            CustomSectionTextFieldPassword(
+                bindingValue: $viewModel.passwordText,
+                secureValue: $viewModel.isSecurePassword,
+                textSection: L10n.Authorization.Password.textfield,
+                textFieldValue: L10n.Authorization.Registration.Placeholder.Textfield.password,
+                leftIcon: .lock,
+                borderColor: viewModel.passwordBorderColor
+            )
+            
+            HStack(spacing: 16) {
+                passwordRequirementBadge(
+                    text: L10n.Authorization.Registration.Password.Check.textfield1,
+                    isMet: viewModel.isPasswordLengthValid
+                )
+                passwordRequirementBadge(
+                    text: L10n.Authorization.Registration.Password.Check.textfield2,
+                    isMet: viewModel.hasPasswordDigit
+                )
+            }
+            .padding(.leading, 4)
+        }
+    }
+    
+    private var confirmPasswordFieldSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            CustomSectionTextFieldPassword(
+                bindingValue: $viewModel.confirmPasswordText,
+                secureValue: $viewModel.isSecureConfirmPassword,
+                textSection: L10n.Authorization.Registration.Password.repeat,
+                textFieldValue: L10n.Authorization.Registration.Password.repeat,
+                leftIcon: .lock,
+                borderColor: viewModel.confirmPasswordBorderColor
+            )
+            
+            if viewModel.showPasswordMismatchError {
+                Text(L10n.Authorization.Password.warning)
+                    .font(.appSemiBold(of: 12))
+                    .foregroundStyle(.stateError)
+                    .padding(.leading, 4)
+            }
+        }
+    }
+    
     private func passwordRequirementBadge(text: String, isMet: Bool) -> some View {
         HStack(spacing: 4) {
-            Image(systemName: isMet ? "checkmark.circle.fill" : "circle")
+            Image(symbol: isMet ? .checkmarkCircleFill : .circle)
                 .font(.system(size: 13))
             Text(text)
                 .font(.appMedium(of: 13))
@@ -180,13 +190,21 @@ struct RegistrationView: View {
                 fontStyle: .appBold(of: 16),
                 action: { viewModel.signUp() }
             )
-            
-            Text(L10n.Authorization.Onboarding.disclaimer)
+            Text(LocalizedStringKey(L10n.Authorization.Onboarding.disclaimer))
                 .font(.appMedium(of: 12))
                 .foregroundStyle(.textTertiary)
+                .tint(Color(.brandPrimary))
                 .multilineTextAlignment(.center)
+                .lineSpacing(3)
                 .padding(.horizontal, 8)
                 .tracking(0.2)
+                .environment(\.openURL, OpenURLAction { url in
+                    if url.scheme == "app", url.host == "privacy" {
+                        showPrivacyPolicy = true
+                        return .handled
+                    }
+                    return .systemAction
+                })
         }
     }
 }

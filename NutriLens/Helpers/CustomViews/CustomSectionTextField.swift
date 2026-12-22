@@ -12,7 +12,7 @@ struct CustomSectionTextField: View {
     @Binding var bindingValue: String
     var textSection: String
     var textFieldValue: String
-    var leftIcon: String? = nil
+    var leftIcon: AppSymbol? = nil
     var borderColor: Color = Color(.brandPrimary)
     
     var body: some View {
@@ -23,7 +23,7 @@ struct CustomSectionTextField: View {
             
             HStack(spacing: 12) {
                 if let leftIcon {
-                    Image(systemName: leftIcon)
+                    Image(symbol: leftIcon)
                         .font(.system(size: 18))
                         .foregroundStyle(Color(.textSecondary))
                 }

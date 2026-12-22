@@ -14,13 +14,13 @@ struct CustomSectionTextFieldPassword: View {
     @Binding var secureValue: Bool
     var textSection: String
     var textFieldValue: String
-    var leftIcon: String? = nil
+    var leftIcon: AppSymbol? = nil
     var borderColor: Color = .clear
     
     var secureTextField: some View {
         HStack(spacing: 12) {
             if let leftIcon {
-                Image(systemName: leftIcon)
+                Image(symbol: leftIcon)
                     .font(.system(size: 18))
                     .foregroundStyle(Color(.textSecondary))
             }
@@ -34,7 +34,7 @@ struct CustomSectionTextFieldPassword: View {
             Button {
                 secureValue.toggle()
             } label: {
-                Image(systemName: secureValue ? "eye.slash" : "eye")
+                Image(symbol: secureValue ? .eyeSlash : .eye)
                     .font(.system(size: 18))
                     .foregroundStyle(.gray)
             }
@@ -56,7 +56,6 @@ struct CustomSectionTextFieldPassword: View {
             Text(textSection)
                 .font(.appSemiBold(of: 13))
                 .foregroundStyle(Color(.textSecondary))
-            
             secureTextField
         }
     }
@@ -73,9 +72,9 @@ private struct SecureTextFieldWrapper: UIViewRepresentable {
         textField.autocapitalizationType = .none
         textField.autocorrectionType = .no
         textField.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        textField.textColor = UIColor(named: "textPrimary") ?? .label
+        textField.textColor = UIColor(resource: .textPrimary)
         textField.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        textField.delegate = context.coordinator // Подключаем делегат
+        textField.delegate = context.coordinator
         return textField
     }
     

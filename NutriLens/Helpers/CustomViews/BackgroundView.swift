@@ -16,7 +16,3 @@ struct BackgroundView: View {
             .ignoresSafeArea()
     }
 }
-
-#Preview {
-    BackgroundView(image: .bgSplash)
-}

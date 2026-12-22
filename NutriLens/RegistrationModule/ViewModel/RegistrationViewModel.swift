@@ -90,4 +90,23 @@ final class RegistrationViewModel: ObservableObject {
             isLoading = false
         }
     }
+    
+    var nameBorderColor: Color {
+        nameText.isEmpty ? Color.gray.opacity(0.2) : Color(.brandPrimary)
+    }
+    
+    var emailBorderColor: Color {
+        guard !emailText.isEmpty else { return Color.gray.opacity(0.2) }
+        return isEmailValid ? Color(.brandPrimary) : .stateError
+    }
+    
+    var passwordBorderColor: Color {
+        guard !passwordText.isEmpty else { return .clear }
+        return isPasswordValid ? Color(.brandPrimary) : .stateError
+    }
+    
+    var confirmPasswordBorderColor: Color {
+        if showPasswordMismatchError { return .stateError }
+        return doPasswordsMatch ? Color(.brandPrimary) : .clear
+    }
 }

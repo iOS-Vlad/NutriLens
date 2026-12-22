@@ -67,7 +67,6 @@ struct OnboardingView: View {
                                 .foregroundColor(.textPrimary)
                                 .tracking(-0.3)
                                 .padding(.horizontal, 16)
-                            
                             Text(item.description)
                                 .multilineTextAlignment(.leading)
                                 .font(.appMedium(of: 16))
@@ -103,8 +102,6 @@ struct OnboardingView: View {
         .padding(.leading, 16)
     }
 }
-
-
 
 #Preview {
     OnboardingView()

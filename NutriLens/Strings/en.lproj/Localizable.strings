@@ -32,8 +32,16 @@
 "authorization.email.textfield" = "Email";
 "authorization.password.textfield" = "Password";
 "authorization.name.textfield" = "Name";
+"authorization.title.sentcontent" = "Check your email";
+"authorization.subtitle.sentcontent1" = "We have sent a link to ";
+"authorization.subtitle.sentcontent2" = "If the email isn’t there, check your «Spam» folder.";
+"authorization.title.button.sentcontent" = "Return to the entrance";
+"authorization.title.button.sendagain.sentcontent" = "Send again";
+"authorization.title.button.timer.sentcontent" = "Resend in %@";
+"authorization.dot" = ".";
 "authorization.name.textfield.placeholder" = "Enter your name";
 "authorization.name.alert" = "Login error";
+"authorization.reset.name.alert" = "Error";
 "authorization.name.button.alert" = "OK";
 "authorization.error.invalidform" = "Please enter a valid email and password (at least 8 characters)";
 "authorization.placeholder.textfield.email" = "Enter your email";
@@ -46,6 +54,7 @@
 "authorization.warning.registration.alert" = "Registration error";
 "authorization.password.warning" = "Passwords do not match";
 "authorization.warning.textfield" = "Please fill in all fields correctly";
+"authorization.warning.textfield.email" = "Please enter a valid email address";
 "authorization.button.title" = "Log in";
 "authorization.reset.button.title" = "Send link";
 "authorization.registration.button.title" = "Register";
@@ -54,7 +63,87 @@
 "authorization.login.method.github" = "Continue with GitHub";
 "authorization.login.method.guest" = "Continue as a guest";
 "authorization.account.registration" = "Don't have an account?";
-"authorization.onboarding.disclaimer" = "By tapping the button, you accept the [privacy policy](app://privacy). The app does not replace a doctor's consultation.";
+"authorization.onboarding.disclaimer" = "By tapping the button, you accept the **[Privacy Policy](app://privacy)**.\nThe app does not replace medical advice.";
+
+// MARK: - Questionnaire Screen -
+"questionnaire.title.button" = "Calculate the norm";
+"questionnaire.button.next" = "Next";
+"questionnaire.years" = "years";
+"questionnaire.year1" = "year";
+"questionnaire.year2" = "years";
+"questionnaire.height.unit" = "cm";
+"questionnaire.weight.unit" = "kg";
+"questionnaire.alert" = "Save error";
+"questionnaire.title.your.gender" = "Your gender";
+"questionnaire.subtitle.calorie.norm" = "It is needed for the formula used to calculate the calorie norm";
+"questionnaire.title.body" = "Body measurements";
+"questionnaire.subtitle.body" = "You can change it later in your profile";
+"questionnaire.age" = "Age";
+"questionnaire.height" = "Height";
+"questionnaire.weight" = "Weight";
+"questionnaire.title.activity" = "Activity level";
+"questionnaire.subtitle.activity" = "Affects daily energy expenditure";
+"questionnaire.title.target" = "Your goal";
+"questionnaire.subtitle.target" = "We’ll determine a calorie deficit or surplus for you";
+"questionnaire.subtitle.weight" = "DESIRED WEIGHT";
+"questionnaire.goal.timelineBanner" = "At this pace, you'll reach your goal in about %@ (%@ kg per week)";
+"questionnaire.goal.week.one" = "week";
+"questionnaire.goal.week.few" = "weeks";
+"questionnaire.goal.week.many" = "weeks";
+
+// MARK: - NormResult Screen -
+"result.title" = "Your quota is ready";
+"result.subtitle" = "Calculated using the Mifflin-St Jeor formula";
+"result.subtitle.colorie" = "KCAL PER DAY";
+"result.proteins" = "Proteins";
+"result.fats" = "Fats";
+"result.carbohydrates" = "Carbohydrates";
+"result.water.daily" = "Water — %@ L per day";
+"result.water.glasses" = "≈ %d %@ of 250 ml";
+"result.macros.grams" = "%d g";
+"result.water.glass.one" = "glass";
+"result.water.glass.few" = "glasses";
+"result.water.glass.many" = "glasses";
+"result.title.button" = "Start a diary";
+"result.subtitle.button" = "The app does not replace a consultation with a doctor";
+
+// MARK: - UserProfile Screen -
+"userProfile.gender.male" = "Male";
+"userProfile.gender.female" = "Female";
+"userProfile.sedentary" = "Sedentary";
+"userProfile.light" = "Light activity";
+"userProfile.moderate" = "Moderate";
+"userProfile.high" = "High";
+"userProfile.little.movement" = "Office, little movement";
+"userProfile.walking" = "Walking, 1–3 workouts per week";
+"userProfile.workouts" = "3–5 workouts per week";
+"userProfile.exercise" = "Exercise 6–7 days a week";
+"userProfile.lose" = "Lose weight";
+"userProfile.maintain" = "Support";
+"userProfile.gain" = "Dial";
+
+//MARK: - Today Screen -
+"today.alert.name" = "Loading error";
+"today.calories.remaining" = "LEFT";
+"today.calories" = "kcal";
+"today.day.empty" = "The day is empty so far";
+"today.subtitle.day.empty" = "Scan a barcode, take a photo of a dish, or search for a product by name";
+"today.add.product" = "Add product";
+"today.calories.outOf" = "of %@ kcal";
+"today.calories.norm" = "Goal: %@ kcal";
+"today.macros.progress" = "%d / %d g";
+"today.meal.calories" = "%d kcal";
+"today.title.today" = "Today";
+"today.title.yesterday" = "Yesterday";
+"today.title.tomorrow" = "Tomorrow";
+
+//MARK: - Diary -
+"diary.breakfast" = "Breakfast";
+"diary.lunch" = "Lunch";
+"diary.dinner" = "Dinner";
+"diary.snack" = "Snack";
+
+
 
 
 

@@ -14,11 +14,7 @@ struct AuthorizationView: View {
     @State private var showRegistration = false
     
     var body: some View {
-        applyNavigation(to: mainContent)
-    }
-    
-    private var mainContent: some View {
-        ZStack {
+        applyNavigation(to: ZStack {
             backgroundView
             
             VStack(alignment: .leading, spacing: 20) {
@@ -36,19 +32,17 @@ struct AuthorizationView: View {
                 loadingOverlay
             }
         }
+        )
     }
     
     @ViewBuilder
     private func applyNavigation<Content: View>(to content: Content) -> some View {
         content
-            .sheet(isPresented: $showForgotPassword) {
+            .fullScreenCover(isPresented: $showForgotPassword) {
                 PasswordResetView()
             }
             .fullScreenCover(isPresented: $showRegistration) {
                 RegistrationView()
-            }
-            .fullScreenCover(isPresented: $viewModel.isAuthenticated) {
-                TabBarView()
             }
             .alert(L10n.Authorization.Name.alert, isPresented: $viewModel.errorMessage.isNotNil()) {
                 Button(L10n.Authorization.Name.Button.alert, role: .cancel) { }
@@ -97,7 +91,7 @@ struct AuthorizationView: View {
                 bindingValue: $viewModel.emailText,
                 textSection: L10n.Authorization.Email.textfield,
                 textFieldValue: L10n.Authorization.Placeholder.Textfield.email,
-                leftIcon: "envelope",
+                leftIcon: .envelope,
                 borderColor: viewModel.emailBorderColor
             )
             
@@ -107,7 +101,7 @@ struct AuthorizationView: View {
                     secureValue: $viewModel.isSecurePassword,
                     textSection: L10n.Authorization.Password.textfield,
                     textFieldValue: L10n.Authorization.Placeholder.Textfield.password,
-                    leftIcon: "lock",
+                    leftIcon: .lock,
                     borderColor: viewModel.passwordBorderColor
                 )
                 
@@ -152,6 +146,7 @@ struct AuthorizationView: View {
                     iconButton: .iconGithub,
                     colorButtonIcon: .white
                 )
+                
                 Button {
                     viewModel.signInAsGuest()
                 } label: {
@@ -187,12 +182,10 @@ struct AuthorizationView: View {
             Rectangle()
                 .fill(Color.gray.opacity(0.25))
                 .frame(height: 1)
-            
             Text(L10n.Authorization.Login.method)
                 .font(.appSemiBold(of: 12))
                 .foregroundStyle(.textTertiary)
                 .tracking(0.2)
-            
             Rectangle()
                 .fill(Color.gray.opacity(0.25))
                 .frame(height: 1)

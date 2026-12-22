@@ -10,6 +10,7 @@ import Combine
 
 @MainActor
 final class AuthorizationViewModel: ObservableObject {
+    @AppStorage("onboardingCondition") var onboardingCondition: OnboardingCondition = .onboardingView
     
     private let firebaseManager: FirebaseManagerProtocol
     init(firebaseManager: FirebaseManagerProtocol? = nil) {
@@ -86,6 +87,10 @@ final class AuthorizationViewModel: ObservableObject {
         Task {
             do {
                 try await action()
+                
+                let hasProfile = (try? await firebaseManager.hasUserProfile()) ?? false
+                onboardingCondition = hasProfile ? .tabbarView : .questionnaireView
+                
                 isAuthenticated = true
             } catch {
                 if isEmailLogin { isLoginFailed = true }
