@@ -29,6 +29,7 @@ final class FoodSearchService: FoodSearchServiceProtocol {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return [] }
         
+        async let customTask: [FoodProduct] = page == 1 ? (try? searchCustomProducts(query: trimmed)) ?? [] : []
         async let offTask = apiClient.request(
             FoodSearchEndpoint.searchOpenFoodFacts(query: trimmed, page: page),
             as: OFFSearchResponse.self
@@ -38,10 +39,48 @@ final class FoodSearchService: FoodSearchServiceProtocol {
             as: USDASearchResponse.self
         )
         
+        let customProducts = await customTask
         let offProducts = (try? await offTask.products?.compactMap { $0.toFoodProduct() }) ?? []
         let usdaProducts = (try? await usdaTask.foods?.map { $0.toFoodProduct() }) ?? []
         
-        return offProducts + usdaProducts
+        return customProducts + offProducts + usdaProducts
+    }
+    
+    private func searchCustomProducts(query: String) async throws -> [FoodProduct] {
+        let snapshot = try await Firestore.firestore()
+            .collection("customProducts")
+            .limit(to: 50)
+            .getDocuments()
+        
+        let lowercasedQuery = query.lowercased()
+        return snapshot.documents.compactMap { doc -> FoodProduct? in
+            let data = doc.data()
+            let name = data["name"] as? String ?? ""
+            let brand = data["brand"] as? String
+            guard name.lowercased().contains(lowercasedQuery) || (brand?.lowercased().contains(lowercasedQuery) ?? false) else {
+                return nil
+            }
+            let per100 = data["per100g"] as? [String: Any] ?? [:]
+            return FoodProduct(
+                id: doc.documentID,
+                barcode: data["barcode"] as? String,
+                name: name,
+                brand: brand,
+                imageURL: nil,
+                source: .custom,
+                per100g: Nutrients(
+                    kcal: per100["kcal"] as? Int ?? 0,
+                    protein: per100["protein"] as? Double ?? 0,
+                    fat: per100["fat"] as? Double ?? 0,
+                    carbs: per100["carbs"] as? Double ?? 0
+                ),
+                nutriScore: nil,
+                novaGroup: nil,
+                allergens: [],
+                pieceWeightGrams: nil,
+                packageWeightGrams: nil
+            )
+        }
     }
     
     func fetchProductByBarcode(_ barcode: String) async throws -> FoodProduct? {

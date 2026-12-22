@@ -25,7 +25,7 @@ struct OFFProductDTO: Decodable {
     let imageFrontUrl: String?
     let nutriments: OFFNutrimentsDTO?
     let nutriscoreGrade: String?
-    let novaGroup: Int?
+    let novaGroup: Double?
     let allergensTags: [String]?
     
     enum CodingKeys: String, CodingKey {
@@ -66,7 +66,7 @@ struct OFFProductDTO: Decodable {
             source: .off,
             per100g: Nutrients(kcal: kcal, protein: protein, fat: fat, carbs: carbs),
             nutriScore: parsedNutri,
-            novaGroup: novaGroup,
+            novaGroup: novaGroup.map { Int($0.rounded()) },
             allergens: cleanedAllergens,
             pieceWeightGrams: nil,
             packageWeightGrams: nil

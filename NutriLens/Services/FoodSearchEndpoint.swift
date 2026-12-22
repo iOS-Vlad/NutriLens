@@ -56,6 +56,7 @@ enum FoodSearchEndpoint: Endpoint {
         case .searchUSDA(let query, let page, let apiKey):
             return [
                 URLQueryItem(name: "query", value: query),
+                URLQueryItem(name: "dataType", value: "Foundation,SR Legacy"),
                 URLQueryItem(name: "pageNumber", value: "\(page)"),
                 URLQueryItem(name: "pageSize", value: "10"),
                 URLQueryItem(name: "api_key", value: apiKey)
@@ -65,8 +66,7 @@ enum FoodSearchEndpoint: Endpoint {
     
     var headers: [String: String] {
         [
-            "User-Agent": "NutriLens-iOS/1.0"
+            "User-Agent": "NutriLens/1.0 (student-diploma; app@nutrilens.local)"
         ]
     }
 }
-

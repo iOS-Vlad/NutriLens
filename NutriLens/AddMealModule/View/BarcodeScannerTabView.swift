@@ -75,7 +75,10 @@ struct BarcodeScannerTabView: View {
         }
         .sheet(item: $notFoundBarcode) { code in
             productNotFoundSheet(barcode: code)
-                .presentationDetents([.height(270)])
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color(.bgSurface).ignoresSafeArea())
+                .presentationDetents([.height(410)])
+                .presentationDragIndicator(.visible)
         }
         .alert("Ошибка поиска", isPresented: $errorMessage.isNotNil()) {
             Button("OK", role: .cancel) { }
@@ -138,43 +141,59 @@ struct BarcodeScannerTabView: View {
     }
     
     private func productNotFoundSheet(barcode: String) -> some View {
-        VStack(spacing: 16) {
-            Text("Продукт не найден")
-                .font(.displayBold(of: 20))
-                .foregroundStyle(.textPrimary)
-                .padding(.top, 8)
-            Text("Штрихкод \(barcode) отсутствует в базе OpenFoodFacts")
-                .font(.appMedium(of: 14))
-                .foregroundStyle(.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 16)
+        VStack(spacing: 12) {
+            Image(.emptySearch)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 156, height: 156)
+                .padding(.top, 12)
             
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
+                Text("Продукт не найден")
+                    .font(.displayBold(of: 22))
+                    .foregroundStyle(.textPrimary)
+                Text(LocalizedStringKey("Штрихкода **\(barcode)** нет в Open Food Facts и USDA. Добавьте его — он станет доступен всем."))
+                    .font(.appMedium(of: 14))
+                    .foregroundStyle(.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(3)
+                    .padding(.horizontal, 24)
+            }
+            
+            VStack(spacing: 12) {
                 Button {
                     notFoundBarcode = nil
                     onNotFoundCreateCustom(barcode)
                 } label: {
-                    Text("+ Добавить продукт")
-                        .font(.appBold(of: 15))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
-                        .background(Color(.brandPrimary), in: RoundedRectangle(cornerRadius: 14))
+                    HStack(spacing: 6) {
+                        Image(symbol: .plus)
+                            .font(.system(size: 14, weight: .bold))
+                        Text("Добавить продукт")
+                            .font(.appBold(of: 16))
+                    }
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background(Color(.brandPrimary), in: RoundedRectangle(cornerRadius: 16))
                 }
+                .buttonStyle(.plain)
                 
                 Button {
                     notFoundBarcode = nil
                     onNotFoundSearchByName()
                 } label: {
                     Text("Найти по названию")
-                        .font(.appSemiBold(of: 15))
-                        .foregroundStyle(.textPrimary)
+                        .font(.appSemiBold(of: 16))
+                        .foregroundStyle(Color(.brandPrimary))
                         .frame(maxWidth: .infinity)
-                        .frame(height: 46)
-                        .background(Color(.bgInput), in: RoundedRectangle(cornerRadius: 14))
+                        .frame(height: 36)
                 }
+                .buttonStyle(.plain)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 20)
+            .padding(.top, 4)
+            
+            Spacer(minLength: 0)
         }
     }
     

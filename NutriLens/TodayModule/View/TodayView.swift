@@ -32,7 +32,7 @@ struct TodayView: View {
                     dailyTipCardSection
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 28)
+                .padding(.bottom, 96)
             }
             .refreshable {
                 await viewModel.loadInitialData()
@@ -51,8 +51,6 @@ struct TodayView: View {
         }
     }
     
-    // MARK: - 1. Шапка экрана
-    
     private var headerSection: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 4) {
@@ -60,7 +58,6 @@ struct TodayView: View {
                     .font(.appSemiBold(of: 11))
                     .foregroundStyle(.textTertiary)
                     .tracking(0.6)
-                
                 Text(viewModel.headerMainTitle)
                     .font(.displayBold(of: 30))
                     .foregroundStyle(.textPrimary)
@@ -87,8 +84,6 @@ struct TodayView: View {
             }
         }
     }
-    
-    // MARK: - 2. Горизонтальный календарь
     
     private var weekCalendarSection: some View {
         ScrollViewReader { proxy in
@@ -145,8 +140,6 @@ struct TodayView: View {
         .buttonStyle(.plain)
     }
     
-    // MARK: - 3. Карточка сводки калорий и БЖУ
-    
     private var calorieSummaryCard: some View {
         VStack(spacing: 20) {
             HStack(spacing: 20) {
@@ -172,7 +165,6 @@ struct TodayView: View {
                             .font(.displayBold(of: 28))
                             .foregroundStyle(.textPrimary)
                             .monospacedDigit()
-                        
                         Text(L10n.Today.Calories.outOf(viewModel.formatCalories(viewModel.targetCalories)))
                             .font(.appMedium(of: 11))
                             .foregroundStyle(.textTertiary)
@@ -191,7 +183,6 @@ struct TodayView: View {
                                 .font(.displayBold(of: 26))
                                 .foregroundStyle(.orange)
                                 .monospacedDigit()
-                            
                             Text("ккал")
                                 .font(.appSemiBold(of: 14))
                                 .foregroundStyle(.textTertiary)
@@ -327,7 +318,6 @@ struct TodayView: View {
                     Text(mealType.title)
                         .font(.displayBold(of: 16))
                         .foregroundStyle(.textPrimary)
-                    
                     Text(viewModel.mealSummaryText(for: mealType))
                         .font(.appMedium(of: 12))
                         .foregroundStyle(.textSecondary)
@@ -368,7 +358,6 @@ struct TodayView: View {
                     .font(.appSemiBold(of: 14))
                     .foregroundStyle(.textPrimary)
                     .lineLimit(1)
-                
                 Text("\(entry.grams) г")
                     .font(.appMedium(of: 12))
                     .foregroundStyle(.textTertiary)
@@ -412,8 +401,6 @@ struct TodayView: View {
         }
     }
     
-    // MARK: - 5. Карточка воды
-    
     private var waterCardSection: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
@@ -427,7 +414,6 @@ struct TodayView: View {
                     Text("Вода")
                         .font(.displayBold(of: 16))
                         .foregroundStyle(.textPrimary)
-                    
                     Text("\(viewModel.formatCalories(viewModel.consumedWaterMl)) / \(viewModel.formatCalories(viewModel.targetWaterMl)) мл")
                         .font(.appMedium(of: 12))
                         .foregroundStyle(.textSecondary)
@@ -464,8 +450,6 @@ struct TodayView: View {
         .padding(16)
         .background(Color(.bgSurface), in: RoundedRectangle(cornerRadius: 22))
     }
-    
-    // MARK: - 6. Совет дня
     
     private var dailyTipCardSection: some View {
         HStack(alignment: .top, spacing: 12) {

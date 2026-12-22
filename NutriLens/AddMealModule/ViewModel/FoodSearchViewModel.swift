@@ -57,7 +57,7 @@ final class FoodSearchViewModel: ObservableObject {
     
     private func setupDebounce() {
         $searchQuery
-            .debounce(for: .milliseconds(400), scheduler: RunLoop.main)
+            .debounce(for: .milliseconds(700), scheduler: RunLoop.main)
             .removeDuplicates()
             .sink { [weak self] query in
                 guard let self else { return }
@@ -84,7 +84,6 @@ final class FoodSearchViewModel: ObservableObject {
             let items = try await searchService.searchProducts(query: trimmed, page: 1)
             results = items
             canLoadMore = !items.isEmpty
-            saveToHistory(trimmed)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -125,9 +124,12 @@ final class FoodSearchViewModel: ObservableObject {
         UserDefaults.standard.removeObject(forKey: historyKey)
     }
     
-    private func saveToHistory(_ query: String) {
-        var updated = searchHistory.filter { $0.caseInsensitiveCompare(query) != .orderedSame }
-        updated.insert(query, at: 0)
+    func commitSearchToHistory() {
+        let trimmed = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.count >= 2 else { return }
+        
+        var updated = searchHistory.filter { $0.caseInsensitiveCompare(trimmed) != .orderedSame }
+        updated.insert(trimmed, at: 0)
         if updated.count > 10 {
             updated = Array(updated.prefix(10))
         }

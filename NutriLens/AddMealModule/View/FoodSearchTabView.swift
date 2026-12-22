@@ -35,6 +35,10 @@ struct FoodSearchTabView: View {
                 .font(.appMedium(of: 15))
                 .foregroundStyle(.textPrimary)
                 .autocorrectionDisabled()
+                .submitLabel(.search)
+                .onSubmit {
+                    viewModel.commitSearchToHistory()
+                }
             
             if !viewModel.searchQuery.isEmpty {
                 Button {
@@ -134,6 +138,9 @@ struct FoodSearchTabView: View {
     
     private func productRow(_ product: FoodProduct) -> some View {
         Button {
+            if !viewModel.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                viewModel.commitSearchToHistory()
+            }
             onSelectProduct(product)
         } label: {
             HStack(spacing: 12) {
